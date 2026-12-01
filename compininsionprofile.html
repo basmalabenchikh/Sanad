@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sanad - Provider Profile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7ff;
+            color: #142f5b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* NAVBAR */
+        .navbar {
+            height: 76px;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #2058bc;
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .logo span {
+            transform: translateY(-1px);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .brand-mark {
+            color: #1e5bbd;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            color: #1e5bbd;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            margin-left: 20px;
+            font-size: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #1e5bbd;
+        }
+
+
+        /* MAIN */
+        .page {
+            max-width: 1012px;
+            margin: auto;
+            padding: 70px 0;
+        }
+
+        .breadcrumb {
+            color: #1e5bbd;
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 33px;
+            margin-bottom: 30px;
+        }
+
+
+        /* PROFILE CARD */
+        .profile-card {
+            background: white;
+            border-radius: 17px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 32px;
+        }
+
+        .profile-photo {
+            width: 193px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .verified {
+            color: #1e5bbd;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .profile-info h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            color: #1e5bbd;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .muted {
+            color: #66758c;
+            margin-bottom: 8px;
+        }
+
+        .experience {
+            margin-bottom: 8px;
+        }
+
+
+        /* BOOKING */
+        .booking-box {
+            width: 243px;
+            padding: 20px;
+            background: #f4f7fd;
+            border-radius: 16px;
+        }
+
+        .booking-box h3 {
+            color: #1e5bbd;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .booking-box p {
+            color: #66758c;
+            font-size: 11px;
+            margin-bottom: 14px;
+        }
+
+        .primary-btn {
+            display: block;
+            background: #1e5bbd;
+            color: white;
+            text-align: center;
+            padding: 13px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .primary-btn:hover {
+            background: #164a9d;
+        }
+
+        .booking-box small {
+            color: #66758c;
+            font-size: 10px;
+        }
+
+
+        /* DETAILS */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1.65fr 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .about-card,
+        .appointments-card {
+            background: white;
+            border-radius: 17px;
+            padding: 26px;
+        }
+
+        .about-card h2,
+        .appointments-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .about-card h3 {
+            font-size: 17px;
+            margin: 21px 0 17px;
+        }
+
+        .about-card p {
+            color: #66758c;
+            line-height: 1.65;
+        }
+
+        .detail-lines {
+            font-size: 13px;
+        }
+
+
+        /* APPOINTMENTS */
+        .appointments-card h2 {
+            font-size: 19px;
+        }
+
+        .appointments-card>h3 {
+            color: #1e5bbd;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 17px;
+        }
+
+        .week {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            margin-bottom: 17px;
+        }
+
+        .week span {
+            font-size: 12px;
+        }
+
+        .week strong {
+            display: block;
+            font-weight: 500;
+        }
+
+        .slots {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 176px;
+        }
+
+        .slots button {
+            background: #1e5bbd;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .slots button:hover {
+            background: #164a9d;
+        }
+
+        .appointment-note {
+            color: #66758c;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-top: 16px;
+        }
+
+
+        /* FOOTER */
+        footer {
+            background-color: #12305e;
+            color: white;
+            padding: 50px 6% 25px;
+        }
+
+        footer img {
+            width: 45px;
+            height: 45px;
+
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-about,
+        .footer-column {
+            flex: 1;
+        }
+
+        .footer-about p {
+            margin-top: 20px;
+            color: #c0d0e8;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #c0d0e8;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .copyright {
+            grid-column: 1 / -1;
+            color: #c1d0e6;
+            font-size: 10px;
+        }
+
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+
+            .page {
+                width: calc(100% - 60px);
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .profile-card {
+                flex-wrap: wrap;
+            }
+
+            .booking-box {
+                width: 100%;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+
+            .page {
+                width: calc(100% - 30px);
+                padding: 40px 0;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .profile-card {
+                padding: 18px;
+            }
+
+            .profile-photo {
+                width: 100%;
+                height: 250px;
+            }
+
+            .about-card,
+            .appointments-card {
+                padding: 20px;
+            }
+
+            .footer {
+                grid-template-columns: 1fr;
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">
+                <img src="Images/Analysis_output_1-removebg-preview.png">
+                <span>Sanad</span>
+            </h2>
+
+            <ul class="nav-links">
+                <li><a href="Homepage.html">Home</a></li>
+                <li><a href="medical care.html">Medical Care</a></li>
+                <li><a href="dailycare.html">Daily Care</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Login / Sign up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page">
+
+        <div class="breadcrumb">
+            HOME / DAILY-CARE PROVIDERS / PROVIDER PROFILE
+        </div>
+
+        <h1>Good care starts with trust.</h1>
+
+
+        <!-- PROFILE -->
+        <section class="profile-card">
+
+            <img src="Images/Sarah Amrani portrait.png" alt="Sarah Amrani" class="profile-photo">
+
+            <div class="profile-info">
+
+                <p class="verified">
+                    ✓ Verified sample professional
+                </p>
+
+                <h2>Sarah Amrani</h2>
+
+                <p class="job-title">
+                    Home-care Companion
+                </p>
+
+                <p class="muted">
+                    Elderly Care Certificate · First Aid Training
+                </p>
+
+                <p class="experience">
+                    7 years experience · ★ 4.9 (128 reviews)
+                </p>
+
+                <p class="muted">
+                    Hydra, Algiers · 1.2 km away
+                </p>
+
+            </div>
+
+
+            <aside class="booking-box">
+
+                <h3>1,500 DZD / hour</h3>
+
+                <p>Fixed price · No hidden fees</p>
+
+                <a href="dailycareBooking.html" class="primary-btn">
+                    Book a home visit
+                </a>
+
+                <small>
+                    Request first. Your provider confirms.
+                </small>
+
+            </aside>
+
+        </section>
+
+
+        <!-- ABOUT AND APPOINTMENTS -->
+        <div class="details-grid">
+
+
+            <section class="about-card">
+
+                <h2>About Sarah Amrani</h2>
+
+                <p>
+                    I believe that care should be reassuring,
+                    respectful and personal. I support older
+                    adults and their families with thoughtful,
+                    professional care in the comfort of home.
+                </p>
+
+
+                <h3>Qualifications & experience</h3>
+
+                <p class="detail-lines">
+                    Elderly Care Certificate · First Aid Training<br>
+                    7 years of professional experience<br>
+                    Languages: Arabic · French<br>
+                    Qualification details shown for demonstration.
+                </p>
+
+
+                <h3>Services offered</h3>
+
+                <p>
+                    Companionship · Conversation · Light everyday assistance
+                </p>
+
+
+                <h3>A care approach built around you</h3>
+
+                <p>
+                    A clear explanation before every visit,
+                    a respectful pace, and practical guidance
+                    for your family.
+                </p>
+
+            </section>
+
+
+            <aside class="appointments-card" id="appointments">
+
+                <h2>Available appointments</h2>
+
+                <h3>November 2026</h3>
+
+                <div class="week">
+                    <span>MON<strong>23</strong></span>
+                    <span>TUE<strong>24</strong></span>
+                    <span>WED<strong>25</strong></span>
+                    <span>THU<strong>26</strong></span>
+                    <span>FRI<strong>27</strong></span>
+                </div>
+
+                <div class="slots">
+
+                    <button>24 Nov · 09:00</button>
+                    <button>24 Nov · 14:00</button>
+                    <button>25 Nov · 10:00</button>
+
+                </div>
+
+                <p class="appointment-note">
+                    Sample availability. Appointments are only
+                    confirmed after provider approval.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <h2><img src="Images/Analysis_output_1-removebg-preview.png">Sanad</h2>
+                <p>
+                    Care that feels like family.<br>
+                    Professional home care, closer to you.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Care services</h4>
+                <a href="#">Medical Care</a>
+                <a href="#">Daily Care</a>
+                <a href="#">Find a provider</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Sanad</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">My account</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Get in touch</h4>
+                <a href="#">hello@sanad.example</a>
+                <a href="#">+213 (0) 21 00 00 00</a>
+                <a href="#">Algiers, Algeria</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Sanad - Care at Home - Demonstration only
+        </div>
+    </footer>
+
+</body>
+
+</html>
