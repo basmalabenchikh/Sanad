@@ -47,7 +47,7 @@
             <h1>Care nearby. People you can trust.</h1>
 
             <p>
-                Sample daily-care providers 
+                Sample daily-care providers
             </p>
 
         </section>
@@ -80,7 +80,7 @@
 
 
                 <button type="submit" class="primary-button">
-                    Update search
+                    search
                 </button>
 
             </form>
@@ -89,106 +89,12 @@
 
 
         <!-- RESULTS INFORMATION -->
-        <div class="results-info">
-            <span>2 nearby daily-care providers</span>
-            <span>•</span>
-            <span>All prices fixed for the selected service</span>
+        <div class="results-info" id="results-info">
+            Choose your Wilaya and Commune to find providers.
         </div>
 
-
-        <!-- PROVIDER 1 -->
-        <section class="providers-list">
-
-            <article class="provider-card">
-
-                <img class="provider-image"
-                    src="Images/Sarah Amrani portrait.png"
-                    alt="Sarah Amrani">
-
-                <div class="provider-details">
-
-                    <span class="verified">
-                        ✓ QUALIFICATIONS REVIEWED
-                    </span>
-
-                    <h2>Sarah Amrani</h2>
-
-                    <h3>Home-care Companion</h3>
-
-                    <p class="qualification">
-                        Elderly Care Certificate · First Aid Training
-                    </p>
-
-                    <p class="experience">
-                        7 years experience <span>·</span> ★ 4.9 (128 reviews)
-                    </p>
-
-                    <p class="availability">
-                        1.2 km away <span>·</span> Today, 14:00
-                    </p>
-
-                </div>
-
-                <div class="provider-price">
-
-                    <h2>4,000 DZD</h2>
-
-                    <p>Fixed hourly rate</p>
-
-                    <a href="compininsionprofile.html" class="primary-button">
-                        View Profile
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- PROVIDER 2 -->
-            <article class="provider-card">
-
-                <img class="provider-image"
-                    src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=400&q=85"
-                    alt="Leila Hamidi">
-
-                <div class="provider-details">
-
-                    <span class="verified">
-                        ✓ QUALIFICATIONS REVIEWED
-                    </span>
-
-                    <h2>Leïla Hamidi</h2>
-
-                    <h3>Home-care Companion</h3>
-
-                    <p class="qualification">
-                        Elderly Care Certificate · First Aid Training
-                    </p>
-
-                    <p class="experience">
-                        7 years experience <span>·</span> ★ 4.8 (46 reviews)
-                    </p>
-
-                    <p class="availability">
-                        3.2 km away <span>·</span> Tomorrow, 10:00
-                    </p>
-
-                </div>
-
-                <div class="provider-price">
-
-                    <h2>4,000 DZD</h2>
-
-                    <p>Fixed hourly rate</p>
-
-                    <a href="#" class="primary-button">
-                        View Profile
-                    </a>
-
-                </div>
-
-            </article>
-
+        <section class="providers-list" id="providers-list">
+            <!-- Providers will be displayed here from PostgreSQL -->
         </section>
 
 
@@ -322,11 +228,11 @@
 
 
     // Handle form submission
-    document.getElementById("search-form").addEventListener("submit", function (event) {
+
+    document.getElementById("search-form").addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
-        const service = document.getElementById("service").value;
         const wilaya = wilayaSelect.value;
         const commune = communeSelect.value;
 
@@ -335,12 +241,75 @@
             return;
         }
 
-        alert(
-            "Searching for: " + service +
-            "\nWilaya: " + wilaya +
-            "\nCommune: " + commune
-        );
+        const providersList = document.getElementById("providers-list");
+        const resultsInfo = document.getElementById("results-info");
 
+        providersList.innerHTML = "<p>Searching...</p>";
+
+        try {
+            const response = await fetch(
+                `search_providers.php?wilaya=${encodeURIComponent(wilaya)}&commune=${encodeURIComponent(commune)}`
+            );
+
+            if (!response.ok) {
+                throw new Error("Server error");
+            }
+
+            const providers = await response.json();
+
+            providersList.innerHTML = "";
+
+            if (providers.length === 0) {
+                resultsInfo.textContent = "No providers found in this commune.";
+                return;
+            }
+
+            resultsInfo.textContent =
+                providers.length + " daily-care providers found.";
+
+            providers.forEach(provider => {
+
+                const card = document.createElement("article");
+                card.className = "provider-card";
+
+                const details = document.createElement("div");
+                details.className = "provider-details";
+
+                const name = document.createElement("h2");
+                name.textContent = provider.full_name;
+
+                const specialization = document.createElement("h3");
+                specialization.textContent = provider.specialization || provider.service_name;
+
+                const experience = document.createElement("p");
+                experience.className = "experience";
+                experience.textContent =
+                    (provider.experience || "Not specified") + " years experience";
+
+                const description = document.createElement("p");
+                description.textContent = provider.description || "";
+
+                const price = document.createElement("div");
+                price.className = "provider-price";
+
+                const priceTitle = document.createElement("h2");
+                priceTitle.textContent = Number(provider.fixed_price).toLocaleString("en-US") + " DZD";
+
+                const priceText = document.createElement("p");
+                priceText.textContent = provider.service_name;
+
+                details.append(name, specialization, experience, description);
+                price.append(priceTitle, priceText);
+                card.append(details, price);
+
+                providersList.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error(error);
+            providersList.innerHTML = "<p>Something went wrong. Please try again.</p>";
+            resultsInfo.textContent = "Search failed.";
+        }
     });
 
 </script>

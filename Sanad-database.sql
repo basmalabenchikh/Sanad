@@ -130,21 +130,86 @@ ADD CONSTRAINT fk_provider_commune
 FOREIGN KEY (commune_id)
 REFERENCES Communes(commune_id);
 
-INSERT INTO Wilayas (wilaya_name)
+INSERT INTO Providers
+(full_name, phone, specialization, experience, description, commune_id)
 VALUES
-('Algiers'),
-('Oran'),
-('Annaba');
-SELECT * FROM Wilayas;
+(
+    'Sarah Amrani',
+    '0550123456',
+    'Home-care Companion',
+    7,
+    'Experienced companion providing daily support for elderly people.',
+    (SELECT commune_id FROM Communes
+     WHERE commune_name = 'El Khroub' LIMIT 1)
+),
+(
+    'Leila Hamidi',
+    '0660123456',
+    'Home-care Companion',
+    5,
+    'Professional companion providing elderly care at home.',
+    (SELECT commune_id FROM Communes
+     WHERE commune_name = 'Constantine' LIMIT 1)
+),
+(
+    'Amine Karim',
+    '0770123456',
+    'Meal Preparation',
+    6,
+    'Experienced in preparing healthy meals for elderly people.',
+    (SELECT commune_id FROM Communes
+     WHERE commune_name = 'Hydra' LIMIT 1)
+);
 
+SELECT
+    p.provider_id,
+    p.full_name,
+    p.specialization,
+    c.commune_name
+FROM Providers p
+JOIN Communes c
+ON p.commune_id = c.commune_id;
 
+INSERT INTO Services
+(service_name, category_id, description)
 
-INSERT INTO Communes (commune_name, wilaya_id)
-VALUES
-('El Bouni',5),
-('Seraida', 5),
-('Berrahal', 5);
+SELECT 'Doctor Home Visit', category_id,
+       'Medical consultation at the elderly patient home.'
+FROM Categories WHERE category_name = 'Medical Care'
 
+UNION ALL
 
-SELECT * FROM Wilayas
-ORDER BY wilaya_id;
+SELECT 'Nursing Care', category_id,
+       'Professional nursing services at home.'
+FROM Categories WHERE category_name = 'Medical Care'
+
+UNION ALL
+
+SELECT 'Physical Therapy', category_id,
+       'Physical rehabilitation sessions at home.'
+FROM Categories WHERE category_name = 'Medical Care'
+
+UNION ALL
+
+SELECT 'Companionship', category_id,
+       'Companionship and emotional support for elderly people.'
+FROM Categories WHERE category_name = 'Daily Care'
+
+UNION ALL
+
+SELECT 'Meal Preparation', category_id,
+       'Preparation of healthy meals for elderly people.'
+FROM Categories WHERE category_name = 'Daily Care';
+
+SELECT 'Providers' AS table_name, COUNT(*) AS total
+FROM Providers
+
+UNION ALL
+
+SELECT 'Services', COUNT(*)
+FROM Services
+
+UNION ALL
+
+SELECT 'Provider_Services', COUNT(*)
+FROM Provider_Services;
